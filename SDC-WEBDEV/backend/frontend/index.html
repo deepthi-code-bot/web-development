@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Sai's Registration</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    </head>
+    <body>
+        <header>
+            <h1>Student Registration Portal</h1>
+            <p>Complete the form for enrolling into the new semester</p>
+        </header>
+        <main>
+            <form action="/register" method="post">
+                <section class="field-group">
+                    <label for="full_name">Student Name</label>
+                    <input type="text" name="full_name" id="full_name" placeholder="John Doe" required>
+                </section>
+                <section class="field-group">
+                    <label for="email">Student Email Id</label>
+                    <input type="email" name="email" id="email" placeholder="Email" required>
+                </section>
+                <section class="field-group">
+                    <label for="course">Courses</label>
+                    <select id="course" name="course" required>
+                        <option value="">---Select---</option>
+                        <option value="web_dev">Web Developer</option>
+                        <option value="python_dev">Python Developer</option>
+                        <option value="java_dev">Java Developer</option>
+                    </select>
+                </section>
+                <section class="field-group">
+                    <label for="enroll_date">Enrollment Date</label>
+                    <input type="date" name="enroll_date" id="enroll_date">
+                </section>
+                <section class="field-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" name="phone" id="phone" placeholder="Phone">
+                </section>
+                <section class="field-group">
+                    <label for="remarks">Remarks</label>
+                    <textarea name="remarks" id="remarks" placeholder="Any additional remarks"></textarea>
+                </section>
+                <button type="submit">Submit Form</button>
+            </form>
+        </main>
+    </body>
+</html>
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+input,select,textarea{
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus{
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+button{
+    background-color: var(--primary);
+    color: white;
+    padding: 0.85rem;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color ;
+}
+
+button:hover{
+    background-color: var(--primary-hover);
+}
